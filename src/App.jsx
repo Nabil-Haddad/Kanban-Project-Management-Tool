@@ -13,51 +13,50 @@ function App() {
 
 
   const [columns, setColumns] = useState({
-  1: [],
-  2: [],
-  3: [],
-});
+    1: [],
+    2: [],
+    3: [],
+  });
 
-    function AddItem(title, subtitle, priority) {
-      const newKanban = {
-        id: crypto.randomUUID(),
-        title,
-        subtitle: subtitle || "Newly added task",
-        meta: { 
-          owner: "You", 
-          due: dueDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-          priority: priority,
-        },
-      };
-        console.log(newKanban);
-      setColumns((prevColumns) => ({
-        ...prevColumns,
-        1: [...prevColumns[1], newKanban], // always Backlog
-      }));
-    }
-
-
-    function Delete(id) {
-      console.log("deleting", id);
-      console.log(id)
-      setColumns((prevColumns) =>({
-        ...prevColumns,
-        1: prevColumns[1].filter(item => item.id !== id),
-      }))
-    }
+  function AddItem(title, subtitle, priority) {
+    const newKanban = {
+      id: crypto.randomUUID(),
+      title,
+      subtitle: subtitle || "Newly added task",
+      meta: {
+        owner: "You",
+        due: dueDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+        priority: priority,
+      },
+    };
+    setColumns((prevColumns) => ({
+      ...prevColumns,
+      1: [...prevColumns[1], newKanban], // always Backlog
+    }));
+  }
 
 
-    function Modify(id,title, subtitle , priority){
-      setColumns((prevColumns) =>({
-        ...prevColumns,
-        1 : prevColumns[1].map((item) => item.id == id ? {...item, title: title, subtitle: subtitle, meta: { ...item.meta, priority: priority}} : item )
-      }))
-    }
-    
+  function Delete(id) {
+    console.log("deleting", id);
+    console.log(id)
+    setColumns((prevColumns) => ({
+      ...prevColumns,
+      1: prevColumns[1].filter(item => item.id !== id),
+    }))
+  }
 
 
-    function Upgrade(id) {
-      setColumns(prevColumns => {
+  function Modify(id, title, subtitle, priority) {
+    setColumns((prevColumns) => ({
+      ...prevColumns,
+      1: prevColumns[1].map((item) => item.id == id ? { ...item, title: title, subtitle: subtitle, meta: { ...item.meta, priority: priority } } : item)
+    }))
+  }
+
+
+
+  function Upgrade(id) {
+    setColumns(prevColumns => {
       let fromKey = null;
       let itemToMove = null;
 
@@ -79,6 +78,7 @@ function App() {
 
       const from = Number(fromKey);
 
+      
       // 2) If already in last column (3), do nothing
       if (from === 3) {
         console.log("Already in last column");
@@ -95,20 +95,20 @@ function App() {
         //Add to new column
         [to]: [...prevColumns[to], { ...itemToMove, row: to }],
       };
-  });
-}
+    });
+  }
 
 
   return (
     <div className="min-h-screen w-full bg-stone-100 overflow-hidden">
       {/* Sidebar + Content */}
       <div className="flex w-full h-screen">
-        
+
         <Sidebar />
 
         {/* MAIN CONTENT */}
         <main className="flex flex-1 flex-col">
-          
+
           {/* Top bar */}
           <div className="flex h-16 items-center justify-between border-b border-stone-200 bg-white/80 px-4 backdrop-blur">
             <div>
@@ -135,84 +135,84 @@ function App() {
             <div className="grid gap-4 md:grid-cols-3 md:gap-6">
 
               {/* Backlog */}
-                <KanbanColumn
-                  title="Backlog"
-                  row={1}
-                  count={columns[1].length}
-                  AddItem={AddItem}
-                  canAdd={true}
-                  
-                >
-                  {columns[1].map((item) => (
-                    <KanbanCard
-                      key={item.id}
-                      id={item.id}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      lastrow={false}
-                      Upgrade={Upgrade}
-                      DeleteTask={Delete}
-                      ModifyTask = {Modify}
-                      row={1}
-                      meta={{
-                        priority : item.meta.priority,
-                        owner: item.meta.owner,
-                        due: item.meta.due,
-                      }}
-                    />
-                  ))}
-                </KanbanColumn>
+              <KanbanColumn
+                title="Backlog"
+                row={1}
+                count={columns[1].length}
+                AddItem={AddItem}
+                canAdd={true}
 
-                {/* In Progress */}
-                <KanbanColumn
-                  title="In Progress"
-                  row={2}
-                  count={columns[2].length}
-                  AddItem={AddItem}
-                  canAdd={false} 
-                >
-                  {columns[2].map((item) => (
-                    <KanbanCard
-                      key={item.id}
-                      id={item.id}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      lastrow={false}
-                      Upgrade={Upgrade}
-                      row ={2}
-                      meta={{
-                        priority : item.meta.priority,
-                        owner: item.meta.owner,
-                        due: item.meta.due,
-                      }}
-                    />
-                  ))}
-                </KanbanColumn>
+              >
+                {columns[1].map((item) => (
+                  <KanbanCard
+                    key={item.id}
+                    id={item.id}
+                    title={item.title}
+                    subtitle={item.subtitle}
+                    lastrow={false}
+                    Upgrade={Upgrade}
+                    DeleteTask={Delete}
+                    ModifyTask={Modify}
+                    row={1}
+                    meta={{
+                      priority: item.meta.priority,
+                      owner: item.meta.owner,
+                      due: item.meta.due,
+                    }}
+                  />
+                ))}
+              </KanbanColumn>
 
-                {/* Done */}
-                <KanbanColumn
-                  title="Done"
-                  row={3}
-                  count={columns[3].length}
-                  AddItem={AddItem}
-                  canAdd={false} // 👈 no Add button
-                >
-                  {columns[3].map((item) => (
-                    <KanbanCard
-                      key={item.id}
-                      id={item.id}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      lastrow={true}
-                      row={3}
-                      meta={{
-                        priority : item.meta.priority,
-                        owner: item.meta.owner,
-                        due: item.meta.due,
-                      }}
-                    />
-                  ))}
-                </KanbanColumn>
+              {/* In Progress */}
+              <KanbanColumn
+                title="In Progress"
+                row={2}
+                count={columns[2].length}
+                AddItem={AddItem}
+                canAdd={false}
+              >
+                {columns[2].map((item) => (
+                  <KanbanCard
+                    key={item.id}
+                    id={item.id}
+                    title={item.title}
+                    subtitle={item.subtitle}
+                    lastrow={false}
+                    Upgrade={Upgrade}
+                    row={2}
+                    meta={{
+                      priority: item.meta.priority,
+                      owner: item.meta.owner,
+                      due: item.meta.due,
+                    }}
+                  />
+                ))}
+              </KanbanColumn>
+
+              {/* Done */}
+              <KanbanColumn
+                title="Done"
+                row={3}
+                count={columns[3].length}
+                AddItem={AddItem}
+                canAdd={false} // 👈 no Add button
+              >
+                {columns[3].map((item) => (
+                  <KanbanCard
+                    key={item.id}
+                    id={item.id}
+                    title={item.title}
+                    subtitle={item.subtitle}
+                    lastrow={true}
+                    row={3}
+                    meta={{
+                      priority: item.meta.priority,
+                      owner: item.meta.owner,
+                      due: item.meta.due,
+                    }}
+                  />
+                ))}
+              </KanbanColumn>
 
             </div>
           </div>

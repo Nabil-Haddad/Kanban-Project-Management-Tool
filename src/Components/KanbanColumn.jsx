@@ -12,7 +12,7 @@ function KanbanColumn({
   const [isAdding, setIsAdding] = useState(false);
 
   function handleAddSubmit(title, subtitle, priority) {
-    AddItem(title, subtitle, priority); 
+    AddItem(title, subtitle, priority);
     setIsAdding(false);
   }
   return (
@@ -46,19 +46,19 @@ function KanbanColumn({
       <div
         className={`
         overflow-hidden transition-all duration-200 ease-out
-        ${isAdding 
-            ? "opacity-100 translate-y-0 max-h-[300px] mb-2" 
+        ${isAdding
+            ? "opacity-100 translate-y-0 max-h-[300px] mb-2"
             : "opacity-0 translate-y-0 max-h-0 mb-0 pointer-events-none"
-        }
+          }
         `}
-    >
+      >
         {isAdding && (
-        <AddTaskForm
+          <AddTaskForm
             onSubmit={handleAddSubmit}
             onCancel={() => setIsAdding(false)}
-        />
+          />
         )}
-    </div>
+      </div>
 
       {/* Existing tasks */}
       <div className="flex flex-col gap-3">{children}</div>
