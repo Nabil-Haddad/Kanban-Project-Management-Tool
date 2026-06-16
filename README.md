@@ -1,86 +1,73 @@
-# 🗂️ Kanban Project Management Tool
+<div align="center">
 
-A modern **Kanban-style project management application** built with **React** and **Tailwind CSS**.  
-This project is designed to evolve into a **full-featured project management system**, including backend services, authentication, and real-time collaboration.
+# Kanban Project Management Tool
+
+**A modern, scalable Kanban board application built for teams who move fast.**
+
+[![React](https://img.shields.io/badge/React-18+-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](./LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active_Development-F59E0B?style=flat-square)]()
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-8B5CF6?style=flat-square)](CONTRIBUTING.md)
+
+</div>
 
 ---
 
-### Kanban Board
+## Overview
+
+A clean, component-driven Kanban board that lets you manage tasks across multiple workflow stages. Built with React functional components and designed from the ground up to evolve into a full-featured project management platform — with a backend, authentication, and real-time collaboration on the roadmap.
+
 ![Kanban Board](public/ScreenShots/kanban-board.png)
 
+---
 
+## Features
 
-## ✨ Features (Current)
-
-- 📌 Kanban board with multiple columns (Backlog, In Progress, Done)
-- ➕ Add tasks to the Backlog column
-- ✏️ Modify existing tasks (title, subtitle, priority)
-- 🗑️ Delete tasks
-- 🔼 Move tasks between columns
-- 🎯 Priority levels (Low / Medium / High)
-- 🎨 Clean and responsive UI
-- ⚛️ Built using React functional components and hooks
+| Feature | Status |
+|---|---|
+| Multi-column Kanban board (Backlog → In Progress → Done) | ✅ Live |
+| Create, edit, and delete tasks | ✅ Live |
+| Move tasks between columns | ✅ Live |
+| Priority levels (Low / Medium / High) | ✅ Live |
+| Responsive, accessible UI | ✅ Live |
+| User authentication (login / signup) | 🔜 Planned |
+| REST or GraphQL backend API | 🔜 Planned |
+| Database integration (PostgreSQL / MongoDB) | 🔜 Planned |
+| Multi-user collaboration | 🔜 Planned |
+| Real-time updates via WebSockets | 🔜 Planned |
+| Labels, comments, and attachments | 🔜 Planned |
+| Task analytics and progress tracking | 🔜 Planned |
+| Dark mode | 🔜 Planned |
 
 ---
 
-## 🚧 Planned Features (Roadmap)
+## Tech Stack
 
-This project is actively being developed and will grow into a complete project management tool:
+**Frontend**
 
-- 🔐 User authentication (login / signup)
-- 🧠 Backend API (Node.js / Express or similar)
-- 🗄️ Database integration (PostgreSQL / MongoDB)
-- 👥 Multi-user collaboration
-- 🔄 Real-time updates (WebSockets)
-- 🗂️ Projects & workspaces
-- 🏷️ Labels, comments, and attachments
-- 📊 Task analytics & progress tracking
-- 🌙 Dark mode
-- 🧪 Testing (unit & integration)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Headless UI](https://img.shields.io/badge/Headless_UI-66E3FF?style=for-the-badge&logo=headlessui&logoColor=black)](https://headlessui.com/)
+[![Heroicons](https://img.shields.io/badge/Heroicons-6B7280?style=for-the-badge)](https://heroicons.com/)
 
----
+**Planned Backend**
 
-## 🛠️ Tech Stack
-
-### Frontend
-- **React**
-- **Tailwind CSS**
-- **Headless UI**
-- **Heroicons**
-- **Vite**
-
-### Planned Backend
-- Node.js
-- Express / NestJS
-- REST or GraphQL API
-- Authentication (JWT / OAuth)
-- Database (TBD)
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
 
 ---
 
-## 📁 Project Structure
-
-src/
-├── Components/
-│ ├── KanbanColumn.jsx
-│ ├── KanbanCard.jsx
-│ ├── AddTaskForm.jsx
-│ ├── ModifyTaskForm.jsx
-│ ├── DropDownButton.jsx
-│ └── Sidebar.jsx
-├── App.jsx
-├── main.jsx
-└── index.css
-
-
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher recommended)
-- npm or yarn
+
+- **Node.js** v18 or higher
+- **npm** or **yarn**
 
 ### Installation
 
@@ -88,54 +75,62 @@ src/
 git clone https://github.com/NabilHaddad-Ai/Project-management-tool.git
 cd kanban-board
 npm install
-
-```
-
-Run the development server
-
-```bash
 npm run dev
-
-
-The app will be available at:
 ```
 
-http://localhost:5173
-
-## 🧠 Design Principles
-
-- **Single source of truth** for application state  
-- **Lifted state management** to enable cross-component interaction  
-- **Controlled components** for predictable and reliable UI behavior  
-- **Scalable architecture** designed for future backend integration  
-- **Clean, readable, and maintainable codebase**
+The app will be available at `http://localhost:5173`.
 
 ---
 
-## 📌 Project Status
+## Project Structure
 
-🟡 **Frontend under active development**  
-Backend services and advanced features are planned for future releases.
+```
+src/
+├── Components/
+│   ├── KanbanColumn.jsx
+│   ├── KanbanCard.jsx
+│   ├── AddTaskForm.jsx
+│   ├── ModifyTaskForm.jsx
+│   ├── DropDownButton.jsx
+│   └── Sidebar.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
+```
 
 ---
 
-## 🤝 Contributing
+## Design Principles
 
-Contributions are welcome and appreciated.
-
-1. Fork the repository  
-2. Create a new feature branch (`feature/your-feature`)  
-3. Commit your changes  
-4. Open a Pull Request  
+- **Single source of truth** — all application state lives in one place for consistency and predictability.
+- **Lifted state management** — state is hoisted to enable clean, cross-component interactions.
+- **Controlled components** — all form inputs are controlled for reliable, testable UI behaviour.
+- **Scalable architecture** — structured to accommodate a backend, auth layer, and real-time features without a full rewrite.
 
 ---
 
-## 📄 License
+## Contributing
 
-This project is licensed under the **MIT License**.
+Contributions are welcome. To get started:
 
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: add your feature"`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request
 
+Please follow the existing code style and keep PRs focused on a single concern.
 
+---
 
+## License
 
+This project is licensed under the **[MIT License](./LICENSE)**.
 
+---
+
+<div align="center">
+
+Made by [Nabil Haddad](https://github.com/NabilHaddad-Ai)
+
+</div>
